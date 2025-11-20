@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-white">
+
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-3">
+          <div class="bg-gradient-to-r rounded-lg">
+            <img src="assets/logo.png" class="h-12 w-12" />
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 text-transparent bg-clip-text">
+            DermaAlert
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Upload Form Section -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 mb-8">
+
+      <!-- AI Tips Section -->
+      <div *ngIf="aiTips" class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-2">
+            <lucide-icon [img]="Brain" class="h-5 w-5 text-white"></lucide-icon>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900">AI-Powered Recommendations</h3>
+        </div>
+
+        <div class="bg-white rounded-lg p-5 shadow-sm mb-4">
+          <div class="prose prose-blue max-w-none">
+            <p [innerHTML]="aiTips" class="text-gray-700 whitespace-pre-line leading-relaxed">{{ aiTips }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-3 bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <lucide-icon [img]="Info" class="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0"></lucide-icon>
+          <p class="text-sm text-blue-800">
+            These recommendations are AI-generated and should not replace professional medical advice. Always consult with a healthcare provider for proper diagnosis and treatment.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Tips Section (Hardcoded for preview) -->
+      <div *ngIf="!aiTips" class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-2">
+            <lucide-icon [img]="Brain" class="h-5 w-5 text-white"></lucide-icon>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900">AI-Powered Recommendations</h3>
+        </div>
+
+
+        <div class="bg-white rounded-lg p-5 shadow-sm mb-4">
+          <div class="prose prose-blue max-w-none">
+            <div [innerHTML]="aiTipsHardCoded" class="text-gray-700 whitespace-pre-line leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-3 bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <lucide-icon [img]="Info" class="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0"></lucide-icon>
+          <p class="text-sm text-blue-800">
+            These recommendations are AI-generated and should not replace professional medical advice. Always consult with a healthcare provider for proper diagnosis and treatment.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,255 @@
+<div class="min-h-screen bg-white">
+
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-3">
+          <div class="bg-gradient-to-r rounded-lg">
+            <img src="assets/logo.png" class="h-12 w-12" />
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 text-transparent bg-clip-text">
+            DermaAlert
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  @if(mockApiResponse == null){
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- Upload Form Section -->
+      <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 mb-8">
+        <div class="flex items-center space-x-3 mb-6">
+          <div class="bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg p-2">
+            <lucide-icon [img]="Upload" class="h-6 w-6 text-white"></lucide-icon>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900">Upload Image</h2>
+        </div>
+
+        <form [formGroup]="uploadForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+          <!-- Image Upload Area -->
+          <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors">
+            <div class="space-y-4">
+              <div class="mx-auto flex justify-center">
+                <lucide-icon [img]="Upload" class="h-12 w-12 text-gray-400"></lucide-icon>
+              </div>
+              <div>
+                <label for="file-upload" class="cursor-pointer">
+                <span class="mt-2 block text-sm font-medium text-gray-900">
+                  Drop files here or
+                  <span class="text-blue-600 hover:text-blue-500">browse</span>
+                </span>
+                  <input
+                    id="file-upload"
+                    type="file"
+                    class="hidden"
+                    accept="image/*"
+                    (change)="onFileSelected($event)"
+                  >
+                </label>
+                <p class="mt-1 text-xs text-gray-500">
+                  PNG, JPG, JPEG up to 10MB
+                </p>
+              </div>
+            </div>
+
+            <!-- Selected File Preview -->
+            <div *ngIf="selectedFile" class="mt-4 p-4 bg-gray-50 rounded-lg">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <lucide-icon [img]="FileText" class="h-5 w-5 text-gray-500"></lucide-icon>
+                  <span class="text-sm text-gray-700">{{ selectedFile.name }}</span>
+                  <span class="text-xs text-gray-500">({{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB)</span>
+                </div>
+                <button
+                  type="button"
+                  (click)="removeFile()"
+                  class="text-red-500 hover:text-red-700"
+                >
+                  <lucide-icon [img]="X" class="h-4 w-4"></lucide-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patient Information Fields -->
+          <div class="space-y-6 border-t border-gray-200 pt-6">
+            <h3 class="text-lg font-semibold text-gray-900">Patient Information</h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Email Input -->
+              <div class="space-y-2">
+                <label for="patient-email" class="block text-sm font-medium text-gray-700">
+                  Patient Email <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="patient-email"
+                  type="email"
+                  formControlName="patientEmail"
+                  placeholder="patient@example.com"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                >
+                <div *ngIf="uploadForm.get('patientEmail')?.invalid && uploadForm.get('patientEmail')?.touched"
+                     class="text-red-500 text-sm">
+                  <span *ngIf="uploadForm.get('patientEmail')?.errors?.['required']">Email is required</span>
+                  <span *ngIf="uploadForm.get('patientEmail')?.errors?.['email']">Please enter a valid email</span>
+                </div>
+              </div>
+
+              <!-- EMBG Input -->
+              <div class="space-y-2">
+                <label for="patient-embg" class="block text-sm font-medium text-gray-700">
+                  Patient EMBG <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="patient-embg"
+                  type="text"
+                  formControlName="patientEmbg"
+                  placeholder="Enter patient EMBG"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                >
+                <div *ngIf="uploadForm.get('patientEmbg')?.invalid && uploadForm.get('patientEmbg')?.touched"
+                     class="text-red-500 text-sm">
+                  EMBG is required
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Notes -->
+            <div class="space-y-2">
+              <label for="patient-notes" class="block text-sm font-medium text-gray-700">
+                Additional Notes about Patient Condition <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                id="patient-notes"
+                formControlName="patientNotes"
+                placeholder="Describe symptoms, medical history, or any other relevant information..."
+                rows="4"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              ></textarea>
+              <div *ngIf="uploadForm.get('patientNotes')?.invalid && uploadForm.get('patientNotes')?.touched"
+                   class="text-red-500 text-sm">
+                Additional notes are required
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              [disabled]="uploadForm.invalid || !selectedFile || uploading"
+              class="bg-gradient-to-r from-blue-400 to-blue-600 text-white px-8 py-3 rounded-lg hover:shadow-lg transition transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center space-x-2"
+            >
+              <lucide-icon *ngIf="uploading" [img]="Brain" class="h-5 w-5 animate-spin"></lucide-icon>
+              <lucide-icon *ngIf="!uploading" [img]="Upload" class="h-5 w-5"></lucide-icon>
+              <span>{{ uploading ? 'Processing...' : 'Upload & Analyze' }}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }@else if (mockApiResponse != null){
+    <!-- Prediction Results Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- Results Display -->
+      <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 mb-8">
+        <div class="flex items-center space-x-3 mb-6">
+          <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-2">
+            <lucide-icon [img]="Brain" class="h-6 w-6 text-white"></lucide-icon>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900">AI Analysis Results</h2>
+        </div>
+
+        <!-- Urgency Status Card -->
+        <div class="mb-8">
+          <div [ngClass]="isUrgent ? 'bg-gradient-to-br from-red-50 to-red-100 border-red-200' : 'bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200'"
+               class="rounded-xl p-8 border">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+              <lucide-icon [img]="AlertTriangle" [class]="isUrgent ? 'h-12 w-12 text-red-600' : 'h-12 w-12 text-yellow-600'"></lucide-icon>
+              <h3 [class]="isUrgent ? 'text-3xl font-bold text-red-900' : 'text-3xl font-bold text-yellow-900'">
+                {{ isUrgent ? 'URGENT' : 'NON-URGENT' }}
+              </h3>
+            </div>
+            <p [class]="isUrgent ? 'text-center text-lg text-red-800' : 'text-center text-lg text-yellow-800'">
+              {{ isUrgent ? 'This condition requires immediate medical attention' : 'This condition can be managed with general care' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Urgency Message and Action Buttons -->
+        <div class="border-t border-gray-200 pt-8">
+          <div *ngIf="isUrgent" class="bg-red-50 border-l-4 border-red-500 p-6 mb-6 rounded-r-lg">
+            <div class="flex items-start space-x-4">
+              <lucide-icon [img]="AlertTriangle" class="h-6 w-6 text-red-600 mt-1"></lucide-icon>
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-red-900 mb-2">Urgent Medical Attention Required</h3>
+                <p class="text-red-800 mb-4">
+                  This condition requires immediate professional medical evaluation. We strongly recommend consulting with a dermatologist as soon as possible.
+                </p>
+                <button
+                  (click)="sendToDoctor()"
+                  [disabled]="sendingToDoctor"
+                  class="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-3 rounded-lg hover:shadow-lg transition transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center space-x-2"
+                >
+                  <lucide-icon *ngIf="sendingToDoctor" [img]="Brain" class="h-5 w-5 animate-spin"></lucide-icon>
+                  <lucide-icon *ngIf="!sendingToDoctor" [img]="Stethoscope" class="h-5 w-5"></lucide-icon>
+                  <span>{{ sendingToDoctor ? 'Sending...' : 'Send to Doctor' }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!isUrgent" class="bg-green-50 border-l-4 border-green-500 p-6 mb-6 rounded-r-lg">
+            <div class="flex items-start space-x-4">
+              <lucide-icon [img]="CircleCheckBig" class="h-6 w-6 text-green-600 mt-1"></lucide-icon>
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-green-900 mb-2">Non-Urgent Condition</h3>
+                <p class="text-green-800 mb-4">
+                  This condition appears to be non-urgent. You can get AI-powered tips and recommendations for managing this condition.
+                </p>
+                <button
+                  (click)="getAITips()"
+                  [disabled]="gettingAITips"
+                  class="bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-lg hover:shadow-lg transition transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center space-x-2"
+                >
+                  <lucide-icon *ngIf="gettingAITips" [img]="Brain" class="h-5 w-5 animate-spin"></lucide-icon>
+                  <lucide-icon *ngIf="!gettingAITips" [img]="Brain" class="h-5 w-5"></lucide-icon>
+                  <span>{{ gettingAITips ? 'Getting Tips...' : 'Get AI Tips' }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Save Information -->
+          <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-6 rounded-r-lg">
+            <div class="flex items-start space-x-4">
+              <lucide-icon [img]="Info" class="h-6 w-6 text-blue-600 mt-1"></lucide-icon>
+              <div class="flex-1">
+                <p class="text-blue-800">
+                  Your image will be saved and you can check doctor's comments on this system.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tips Section (shown when tips are available) -->
+          <div *ngIf="aiTips" class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+            <div class="flex items-center space-x-3 mb-4">
+              <lucide-icon [img]="Brain" class="h-6 w-6 text-blue-600"></lucide-icon>
+              <h3 class="text-xl font-semibold text-blue-900">AI-Powered Recommendations</h3>
+            </div>
+            <div class="prose prose-blue max-w-none">
+              <p class="text-gray-700 whitespace-pre-line">{{ aiTips }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
